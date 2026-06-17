@@ -1,0 +1,95 @@
+{
+  "active_emergencies": {
+    "-O2xCase1_NewAlert123": {
+      "ambulance_id": "AMB-001",
+      "timestamp": "2026-05-06T10:30:00.000Z",
+      "status": "EVALUATING",
+      "emergency_type": {
+        "type_id": "cardiac",
+        "english": "Cardiac Issue",
+        "telugu": "గుండె సమస్య (Cardiac)"
+      },
+      "symptoms": [
+        {
+          "english": "Chest Pain",
+          "telugu": "ఛాతీ నొప్పి"
+        },
+        {
+          "english": "Shortness of Breath",
+          "telugu": "శ్వాస తీసుకోవడం కష్టం"
+        }
+      ],
+      "patient": {
+        "age": 45,
+        "gender": "Male"
+      },
+      "location": {
+        "lat": 17.385044,
+        "lng": 78.486671,
+        "speed": 60
+      },
+      "ai_suggestions": "1. Lay patient flat, slightly elevate shoulders\n2. Administer oxygen mask (15L/min)\n3. Have them chew Aspirin 300mg\nWarning: Check BP before giving Nitroglycerin",
+      "survival_probability_boost": {
+        "boost_pct": 45,
+        "label": "+45% estimated survival improvement",
+        "formula": "9.0%/min × 5.0 min saved (2 junctions × 2.5 min avg delay)",
+        "emergency_type": "cardiac",
+        "junctions_cleared": 2,
+        "time_saved_minutes": 5.0,
+        "clinical_source": "ACLS 2020 Guidelines — cardiac arrest survival decreases 7-10%/min without defibrillation",
+        "methodology": "Junction delay elimination × per-minute survival rate from peer-reviewed literature",
+        "api_endpoint": "GET /api/v1/survival-boost?emergency_type=cardiac&junctions_cleared=2"
+      },
+      "hospital_details": "PENDING",
+      "lora_status": "TX_READY"
+    },
+    "-O2xCase2_EnRoute456": {
+      "ambulance_id": "AMB-002",
+      "timestamp": "2026-05-06T09:15:00.000Z",
+      "status": "DISPATCHED_TO_HOSPITAL",
+      "emergency_type": {
+        "type_id": "trauma",
+        "english": "Trauma / Injury",
+        "telugu": "గాయం (Trauma)"
+      },
+      "symptoms": [
+        {
+          "english": "Severe Bleeding",
+          "telugu": "తీవ్రమైన రక్తస్రావం"
+        }
+      ],
+      "patient": {
+        "age": 28,
+        "gender": "Female"
+      },
+      "location": {
+        "lat": 17.400123,
+        "lng": 78.500321,
+        "speed": 75
+      },
+      "ai_suggestions": "1. Apply direct pressure to wound with sterile dressing\n2. Elevate the bleeding limb above heart level\n3. Keep patient warm to prevent shock\nDo NOT remove soaked dressings, add new ones on top",
+      "survival_probability_boost": {
+        "boost_pct": 38,
+        "label": "+38% estimated survival improvement",
+        "formula": "4.5%/min × 8.5 min saved (2 junctions × 4.25 min avg delay, traffic congestion)",
+        "emergency_type": "trauma",
+        "junctions_cleared": 2,
+        "time_saved_minutes": 8.5,
+        "clinical_source": "PHTLS 9th Edition — platinum 10 minutes, trauma with hemorrhage",
+        "methodology": "Junction delay elimination × per-minute survival rate from peer-reviewed literature",
+        "api_endpoint": "GET /api/v1/survival-boost?emergency_type=trauma&junctions_cleared=2"
+      },
+      "lora_status": "TX_ACTIVE",
+      "hospital_details": {
+        "name": "Apollo Hospitals",
+        "eta_minutes": 7,
+        "distance_km": 2.3,
+        "arrival_time_estimate": "2026-05-06T09:22:00.000Z"
+      },
+      "hospital_response": "TEAM_READY",
+      "team_ready_at": "2026-05-06T09:16:30.000Z",
+      "icu_notified": true,
+      "icu_notified_at": "2026-05-06T09:17:00.000Z"
+    }
+  }
+}
